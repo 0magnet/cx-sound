@@ -1,0 +1,14 @@
+package main
+
+import "sys/sound"
+
+func main() {
+	var problem str
+	problem = sound.LoopStart("square,74,0,360,30 triangle,50,2,160,55", 100, 4)
+	printf("loop [%s]\n", problem)
+	problem = sound.LoopStart("square,74,9,360,30", 100, 4)
+	printf("late %s\n", problem)
+	sound.TonePlay(0, 40, 0, 70, 40)
+	sound.LoopStop()
+	printf("done\n")
+}
