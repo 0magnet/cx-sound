@@ -7,7 +7,7 @@ require github.com/skycoin/skycoin-cx v0.9.0-alpha2.0.20261208233726-97872efb4d9
 require (
 	github.com/0magnet/afero v1.15.1-0.20261003211811-482680d00992 // indirect
 	github.com/0magnet/bottle v0.0.1-0.20261210171325-9462206cff50 // indirect
-	github.com/0magnet/websh v0.0.1-0.20261211221204-fb130dd51198 // indirect
+	github.com/0magnet/websh v0.0.1-0.20261212205740-d6f8a3b33137 // indirect
 	github.com/benhoyt/goawk v1.33.0 // indirect
 	github.com/clipperhouse/uax29/v2 v2.7.0 // indirect
 	github.com/dustin/go-humanize v1.1.0 // indirect
