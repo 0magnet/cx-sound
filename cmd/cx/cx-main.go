@@ -2,7 +2,7 @@
 package main
 
 import (
-	cxsound "github.com/0magnet/cx-sound"
+	cxsound "github.com/skycoin/skycoin-cx-sound"
 	cx "github.com/skycoin/skycoin-cx/t11-cx-command-cx"
 )
 
