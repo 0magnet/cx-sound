@@ -74,10 +74,24 @@ func soundPitchFrequency(pitch int32) float64 {
 	return 440 * math.Pow(2, float64(pitch-69)/12)
 }
 
+// soundOutput is what plays the notes of one program.
+type soundOutput interface {
+	tonePlay(note soundNote, delayMilliseconds int32)
+	loopStart(notes []soundNote, stepMilliseconds int32, loopSteps int32)
+	loopStop()
+	close()
+}
+
+// ProgramSound is the loop and the tones of one program.
+type ProgramSound struct{ programSoundOutput soundOutput }
+
+// ProgramSoundNew returns a sound that plays nothing yet.
+func ProgramSoundNew() *ProgramSound { return &ProgramSound{soundOutputNew()} }
+
 // LoopStart plays notes as a loop of loopSteps steps of stepMilliseconds
 // each, from the top, until LoopStop or another LoopStart. The notes may
 // come in any order. It returns the problem with the notes, or "".
-func LoopStart(notes string, stepMilliseconds int32, loopSteps int32) string {
+func (programSound *ProgramSound) LoopStart(notes string, stepMilliseconds int32, loopSteps int32) string {
 	parsed, err := soundNotesParse(notes)
 	if err != nil {
 		return err.Error()
@@ -91,21 +105,21 @@ func LoopStart(notes string, stepMilliseconds int32, loopSteps int32) string {
 		}
 	}
 	slices.SortStableFunc(parsed, func(a, b soundNote) int { return int(a.startStep - b.startStep) })
-	soundOutput.loopStart(parsed, stepMilliseconds, loopSteps)
+	programSound.programSoundOutput.loopStart(parsed, stepMilliseconds, loopSteps)
 	return ""
 }
 
 // LoopStop stops the loop at once.
-func LoopStop() { soundOutput.loopStop() }
+func (programSound *ProgramSound) LoopStop() { programSound.programSoundOutput.loopStop() }
 
 // TonePlay plays one note of wave and MIDI pitch after delayMilliseconds,
 // held for durationMilliseconds, at volumePercent from 0 to 100.
-func TonePlay(wave int32, pitch int32, delayMilliseconds int32, durationMilliseconds int32, volumePercent int32) {
+func (programSound *ProgramSound) TonePlay(wave int32, pitch int32, delayMilliseconds int32, durationMilliseconds int32, volumePercent int32) {
 	if wave < 0 || int(wave) >= len(soundWaveNames) || pitch < 0 || pitch > 127 || delayMilliseconds < 0 || durationMilliseconds <= 0 || volumePercent <= 0 {
 		return
 	}
-	soundOutput.tonePlay(soundNote{wave, pitch, 0, durationMilliseconds, min(volumePercent, 100)}, delayMilliseconds)
+	programSound.programSoundOutput.tonePlay(soundNote{wave, pitch, 0, durationMilliseconds, min(volumePercent, 100)}, delayMilliseconds)
 }
 
-// soundRunEnd stops what a program left playing when its run ends.
-func soundRunEnd() { soundOutput.close() }
+// Close stops the loop and the tones at once.
+func (programSound *ProgramSound) Close() { programSound.programSoundOutput.close() }

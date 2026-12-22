@@ -45,7 +45,8 @@ square,74,0,360,30 square,74,4,540,30 triangle,50,0,160,55
 
 The loop schedules its notes 1.5 s ahead, so a program that stops without
 `LoopStop` leaves at most that much playing. cx stops the loop when a run
-ends.
+ends. Each program has its own loop and tones, so several programs in one
+process play at the same time, and one that ends stops only its own sound.
 
 ## Tests
 

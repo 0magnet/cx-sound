@@ -2,6 +2,7 @@ package cxsound
 
 import (
 	"bytes"
+	"sync"
 	"testing"
 
 	cx "github.com/skycoin/skycoin-cx/t11-cx-command-cx"
@@ -10,8 +11,11 @@ import (
 
 // testdata/sound.cx starts and stops a loop and plays a tone through a cx
 // that registers the library, which outside a page plays nothing.
+// libraryRegisterOnce registers the library once for all tests.
+var libraryRegisterOnce = sync.OnceValue(func() error { return extension.LibraryRegister(Library()) })
+
 func TestLibraryProgram(t *testing.T) {
-	if err := extension.LibraryRegister(Library()); err != nil {
+	if err := libraryRegisterOnce(); err != nil {
 		t.Fatal(err)
 	}
 	var output bytes.Buffer

@@ -18,7 +18,7 @@ const soundScheduleInterval = 500 * time.Millisecond
 // soundMasterVolume is the gain every sound goes through.
 const soundMasterVolume = 0.18
 
-// soundWebAudio plays through Web Audio. The context is made on the first
+// soundWebAudio plays one program through Web Audio. The context is made on the first
 // sound, after the user typed, as browsers allow audio only then.
 type soundWebAudio struct {
 	mutex   sync.Mutex
@@ -28,7 +28,8 @@ type soundWebAudio struct {
 	loopEnd chan struct{}
 }
 
-var soundOutput = &soundWebAudio{}
+// soundOutputNew makes the output of a program. The tests replace it.
+var soundOutputNew = func() soundOutput { return &soundWebAudio{} }
 
 func (s *soundWebAudio) contextReady() bool {
 	if s.context.Truthy() {
